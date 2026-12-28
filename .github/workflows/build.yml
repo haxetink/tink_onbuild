@@ -50,9 +50,17 @@ jobs:
         echo "::group::brew config" && brew config && echo "::endgroup::"
 
         # workaround to prevent "/usr/local/... is not inside a keg" during "brew install mono"
-        rm -f /usr/local/bin/2to3
-        rm -f /usr/local/share/man/man1/*
-        rm -f /usr/local/share/man/man5/*
+        # (only Intel Homebrew lives in /usr/local)
+        if [ "$(brew --prefix)" = /usr/local ]; then
+          rm -f /usr/local/bin/2to3
+          rm -f /usr/local/share/man/man1/*
+          rm -f /usr/local/share/man/man5/*
+        fi
+
+    - name: Install Rosetta 2
+      # Haxe 4.0/4.1 and Neko 2.3 only ship x86_64 macOS binaries
+      if: runner.os == 'macOS' && runner.arch == 'ARM64'
+      run: softwareupdate --install-rosetta --agree-to-license
 
     - name: Set up Python 3
       uses: actions/setup-python@v5 # https://github.com/actions/setup-python
