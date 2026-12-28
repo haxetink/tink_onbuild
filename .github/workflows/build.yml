@@ -57,7 +57,7 @@ jobs:
     - name: Set up Python 3
       uses: actions/setup-python@v5 # https://github.com/actions/setup-python
       with:
-        python-version: 3.8
+        python-version: 3.x
 
     - name: Install Haxe ${{ matrix.haxe }}
       uses: krdlab/setup-haxe@v2 # https://github.com/krdlab/setup-haxe
